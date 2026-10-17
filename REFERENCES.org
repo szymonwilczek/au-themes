@@ -96,5 +96,8 @@ modules in [[file:tests/README.org][tests]].
   24(1), 392ff. doi:10.1109/TVCG.2017.2744359
 - Watson, A. B., & Yellott, J. I. (2012). A unified formula for
   light-adapted pupil size. /Journal of Vision/, 12(10):12.
+- Wiscombe, W. J., & Warren, S. G. (1980). A model for the spectral
+  albedo of snow. I: Pure snow. /Journal of the Atmospheric Sciences/,
+  37(12), 2712-2733.
 - W3C (2018). /Web Content Accessibility Guidelines (WCAG) 2.1/.
 - W3C. /CSS Color Module Level 4/.

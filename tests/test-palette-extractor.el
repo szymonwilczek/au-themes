@@ -257,7 +257,7 @@ Extracts the family identifier from the convention `au-<family>-<variant>',
      (t (intern name)))))
 
 (defconst au-test-strict-families
-  '(aurum herbarium mysterium perseida pluvia salina whispergrove yerba)
+  '(aurum bruma herbarium mysterium perseida pluvia salina whispergrove yerba)
   "Families held to the all-pairs separation and comment recession gates.
 Parchment, released before these gates, still fails them; it joins
 this list once it has been retuned.")

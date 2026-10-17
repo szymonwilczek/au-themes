@@ -23,16 +23,15 @@
 ;;; Commentary:
 ;;
 ;; Verification of chromatic divergence and anti-cloning separation
-;; between theme families (aurum, herbarium, mysterium, parchment,
-;; perseida, pluvia, salina, whispergrove, yerba).  Each theme is
-;; compared with every theme of the same polarity in the other
-;; families, and must also hold its own family's chromatic signature:
-;; the hue envelope of the selection region, plus the chroma ceiling
-;; for parchment, the non-green data type for aurum's light variant,
-;; the optically black canvas of perseida's dark variant, the cool
-;; pearl canvas of its light variant, the dry leaf canvas of yerba,
-;; the grey text and fogged pane region of pluvia and the teal
-;; keywords of mysterium.
+;; between theme families (aurum, bruma, herbarium, mysterium, parchment,
+;; perseida, pluvia, salina, whispergrove, yerba).  Each theme is compared
+;; with every theme of the same polarity in the other families, and must
+;; also hold its own family's chromatic signature: the hue envelope of
+;; the selection region, plus the chroma ceiling for parchment,
+;; the non-green data type for aurum's light variant, the optically black
+;; canvas of perseida's dark variant, the cool pearl canvas of its light
+;; variant, the dry leaf canvas of yerba, the grey text and fogged
+;; pane region of pluvia and the teal keywords of mysterium.
 ;;
 ;; Pairs listed in `au-cross-family-exemptions' are skipped, each with
 ;; its reason.
@@ -200,6 +199,24 @@ family's own chromatic signature."
             (princ (format "[FAIL]  Aurum Daylight Data Type (%s, hue %.1fdeg): Green hue stolen.\n"
                            type-hex type-h))
             (setq fails (1+ fails))))))
+
+     ((eq family 'bruma)
+      ;; Bruma requirements:
+      ;; Selection region: h in [345deg..360deg] or [0deg..20deg]
+      ;; (mulled wine and cranberry), the one warm envelope no other
+      ;; family holds
+      (let* ((reg-hex (plist-get pal :bg-region))
+             (reg-okl (rf-hex-to-oklch reg-hex))
+             (reg-h   (nth 2 reg-okl))
+             (reg-ok  (or (>= reg-h 345.0) (<= reg-h 20.0))))
+        (if reg-ok
+            (progn
+              (princ (format "[PASS]  Bruma Selection Region (%s, hue %.1fdeg).\n"
+                             reg-hex reg-h))
+              (setq passes (1+ passes)))
+          (princ (format "[FAIL]  Bruma Selection Region (%s, hue %.1fdeg): expected [345deg..20deg].\n"
+                         reg-hex reg-h))
+          (setq fails (1+ fails)))))
 
      ((eq family 'whispergrove)
       ;; Whispergrove requirements:

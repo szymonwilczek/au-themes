@@ -55,6 +55,7 @@
     test-helmholtz-kohlrausch
     test-spectral-coherence
     test-stellar-locus
+    test-winter-hearth
     test-lcd-black-bleed
     test-oled-irradiance
     test-spatial-frequency-csf
