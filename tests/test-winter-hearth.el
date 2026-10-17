@@ -1,4 +1,4 @@
-;;; test-winter-hearth.el --- Street lamp and overcast snow of the bruma family -*- lexical-binding: t -*-
+;;; test-winter-hearth.el --- Christmas Eve table of the bruma family -*- lexical-binding: t -*-
 
 ;; Copyright (C) 2026  Szymon Wilczek
 
@@ -51,11 +51,21 @@
 ;; are those of every light theme; snow is not required to be the
 ;; warmest canvas.
 ;;
+;; Eve.  Christmas Eve at the table: the syntax must hold the colours
+;; of the evening, a spruce green, a cranberry red and a cocoa brown,
+;; each in at least one syntax role, so the triad cannot drift into a
+;; generic warm palette.  Envelopes in Oklch:
+;;
+;;   spruce     h 135-175, C >= 0.040
+;;   cranberry  h 350-30,  C >= 0.060
+;;   cocoa      h 35-70,   C 0.030-0.110, L <= 0.70
+;;
 ;; Basis: Planck's law, the colour-matching functions and the CCT/Duv
 ;; definitions are CIE 015:2018 (shared with `test-stellar-locus');
 ;; the sodium lines, snow albedo and overcast CCT are the published
-;; measurements above.  The hue tolerance, the 0.003 Duv tolerance
-;; and the three-sigma CCT range are au-themes heuristics.
+;; measurements above.  The hue tolerance, the 0.003 Duv tolerance,
+;; the three-sigma CCT range and the eve hue envelopes are au-themes
+;; heuristics.
 ;;
 ;; Ref:
 ;; CIE 015:2018 Colorimetry, 4th ed., DOI: 10.25039/TR.015.2018.
@@ -86,11 +96,29 @@ Mean 6358 K plus or minus three standard deviations of 336 K
 (defconst rf-hearth-snow-duv 0.003
   "Largest |Duv| of the snow canvas; au-themes heuristic.")
 
+(defconst rf-hearth-eve-triad
+  '(("spruce"    135.0 175.0 0.040 1.000 1.00)
+    ("cranberry" 350.0  30.0 0.060 1.000 1.00)
+    ("cocoa"      35.0  70.0 0.030 0.110 0.70))
+  "Eve colours as (NAME H-MIN H-MAX C-MIN C-MAX L-MAX) in Oklch.
+A hue range with H-MIN above H-MAX wraps through 0 degrees.")
+
+(defconst rf-hearth-syntax-roles
+  '(:keyword :type :builtin :constant :number :fnname :fnname-call
+             :string :property :preprocessor :variable)
+  "Syntax roles searched for the eve triad.")
+
 (defun rf-hearth-variant (theme)
   "Return the variant of THEME as a symbol, e.g. `night'."
   (let ((name (symbol-name theme)))
     (when (string-match "-\\([a-z]+\\)\\'" name)
       (intern (match-string 1 name)))))
+
+(defun rf-hearth-hue-in-p (h lo hi)
+  "Return non-nil when hue H lies in [LO, HI], wrapping when LO > HI."
+  (if (<= lo hi)
+      (and (>= h lo) (<= h hi))
+    (or (>= h lo) (<= h hi))))
 
 (defun rf-hearth-check-locus (label hex range duv-max)
   "Print and return the locus check of HEX for LABEL.
@@ -109,7 +137,7 @@ pair (PASSES . FAILS)."
           (+ (if locus-ok 0 1) (if cct-ok 0 1)))))
 
 (defun test-winter-hearth-run ()
-  "Evaluate the street lamp and snow roles of the bruma family.
+  "Evaluate the street lamp, snow and Christmas Eve roles of the bruma family.
 Applies exclusively to the winter family (currently `bruma')."
   (let* ((pal (au-extract-active-palette))
          (theme (plist-get pal :theme))
@@ -117,7 +145,7 @@ Applies exclusively to the winter family (currently `bruma')."
          (passes 0)
          (fails 0))
     (princ (format "\n.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.\n"))
-    (princ (format "| Winter Hearth Suite: Sodium Lamp, Overcast Snow\n"))
+    (princ (format "| Winter Hearth Suite: Sodium Lamp, Overcast Snow, Christmas Eve Triad\n"))
     (princ (format "| Theme: %s\n" theme))
     (princ (format "| Scope: Winter themes only (currently bruma family)\n"))
     (princ (format "'~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~'\n"))
@@ -148,6 +176,23 @@ Applies exclusively to the winter family (currently `bruma')."
                                          rf-hearth-snow-cct rf-hearth-snow-duv)))
            (setq passes (+ passes (car r)) fails (+ fails (cdr r)))))
 
+        ('eve
+         (princ "\nChristmas Eve triad in the syntax roles:\n")
+         (dolist (tr rf-hearth-eve-triad)
+           (let ((hits nil))
+             (dolist (key rf-hearth-syntax-roles)
+               (let* ((hex (plist-get pal key))
+                      (o (rf-hex-to-oklch hex)))
+                 (when (and (rf-hearth-hue-in-p (nth 2 o) (nth 1 tr) (nth 2 tr))
+                            (>= (nth 1 o) (nth 3 tr))
+                            (<= (nth 1 o) (nth 4 tr))
+                            (<= (nth 0 o) (nth 5 tr)))
+                   (push (format "%s %s" (substring (symbol-name key) 1) hex) hits))))
+             (if hits (setq passes (1+ passes)) (setq fails (1+ fails)))
+             (princ (format "[%s]  %-9s (h %.0f-%.0f, C %.3f-%.3f, L <= %.2f): %s\n"
+                            (if hits "PASS" "FAIL") (nth 0 tr) (nth 1 tr) (nth 2 tr)
+                            (nth 3 tr) (nth 4 tr) (nth 5 tr)
+                            (if hits (mapconcat #'identity (nreverse hits) ", ") "none"))))))
 
         (_
          (princ (format "[FAIL]  No winter hearth checks defined for the %s variant.\n" variant))
