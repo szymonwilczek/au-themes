@@ -1,4 +1,4 @@
-;;; test-winter-hearth.el --- Candle and sunlit snow of the bruma family -*- lexical-binding: t -*-
+;;; test-winter-hearth.el --- Street lamp and sunlit snow of the bruma family -*- lexical-binding: t -*-
 
 ;; Copyright (C) 2026  Szymon Wilczek
 
@@ -29,11 +29,14 @@
 ;; Applies exclusively to the winter family (currently `bruma').  Other
 ;; themes are skipped, since their roles do not stand for these objects.
 ;;
-;; Night.  The cursor is a candle flame.  A flame shines by the thermal
-;; glow of soot, close to a black body; candle flames measure about
-;; 1800-2000 K (IES Lighting Handbook, DiLaura et al. 2011).  The cursor
-;; must lie on the Planckian locus (|Duv| <= 0.010, Ohno 2014) with its
-;; CCT in that range.
+;; Night.  The cursor is a low-pressure sodium street lamp.  Nearly all
+;; of its light is the sodium D doublet, 589.00 and 589.59 nm, with the
+;; D2 line about twice as strong as D1 (DiLaura et al. 2011).  That
+;; chromaticity lies on the spectral locus, outside the sRGB gamut,
+;; so the cursor must carry its hue: its hue angle about D65 in the CIE
+;; 1960 UCS must lie within `rf-hue-arc-tolerance' of the doublet's, as
+;; for the emission roles of `test-stellar-locus'.  In sRGB this is an
+;; orange, not the yellow the lamp is remembered as.
 ;;
 ;; Day.  The canvas is snow in a low winter sun.  Fresh snow reflects
 ;; the visible spectrum almost uniformly (Wiscombe & Warren 1980), so it
@@ -49,15 +52,15 @@
 ;;
 ;; Basis: Planck's law, the colour-matching functions and the CCT/Duv
 ;; definitions are CIE 015:2018 (shared with `test-stellar-locus');
-;; flame temperature, snow albedo and low-sun CCT are the published
-;; measurements above; K_B,v is ICNIRP (2013).  The 0.010 and 0.003
-;; Duv tolerances and the CCT ranges are au-themes heuristics.
+;; the sodium lines, snow albedo and low-sun CCT are the published
+;; measurements above; K_B,v is ICNIRP (2013).  The hue tolerance,
+;; the 0.003 Duv tolerance and the CCT ranges are au-themes heuristics.
 ;;
 ;; Ref:
 ;; CIE 015:2018 Colorimetry, 4th ed., DOI: 10.25039/TR.015.2018.
 ;; Ohno (2014) LEUKOS 10(1):47-55, DOI: 10.1080/15502724.2014.839020.
 ;; DiLaura, Houser, Mistrick & Steffy (2011) The Lighting Handbook,
-;;   10th ed., Illuminating Engineering Society (flame CCT).
+;;   10th ed., Illuminating Engineering Society (sodium lamp spectrum).
 ;; Wiscombe & Warren (1980) J. Atmos. Sci. 37:2712,
 ;;   DOI: 10.1175/1520-0469(1980)037<2712:AMFTSA>2.0.CO;2 (snow albedo).
 ;; Hernandez-Andres, Romero, Nieves & Lee (2001) JOSA A 18(6):1325,
@@ -74,11 +77,8 @@
 (let ((rf-running-all-tests t))
   (require 'test-stellar-locus))
 
-(defconst rf-hearth-flame-cct '(1800.0 . 2000.0)
-  "CCT range of a candle flame in kelvin.")
-
-(defconst rf-hearth-flame-duv 0.010
-  "Largest |Duv| of the candle cursor; au-themes heuristic.")
+(defconst rf-hearth-sodium-lines '((589.00 . 2.0) (589.59 . 1.0))
+  "Sodium D doublet as (WAVELENGTH-NM . RELATIVE-ENERGY) pairs.")
 
 (defconst rf-hearth-snow-cct '(4500.0 . 5300.0)
   "CCT range of snow lit by a low winter sun in kelvin.")
@@ -109,7 +109,7 @@ pair (PASSES . FAILS)."
           (+ (if locus-ok 0 1) (if cct-ok 0 1)))))
 
 (defun test-winter-hearth-run ()
-  "Evaluate the candle and snow roles of the bruma family.
+  "Evaluate the street lamp and snow roles of the bruma family.
 Applies exclusively to the winter family (currently `bruma')."
   (let* ((pal (au-extract-active-palette))
          (theme (plist-get pal :theme))
@@ -117,7 +117,7 @@ Applies exclusively to the winter family (currently `bruma')."
          (passes 0)
          (fails 0))
     (princ (format "\n.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.\n"))
-    (princ (format "| Winter Hearth Suite: Candle Flame, Sunlit Snow\n"))
+    (princ (format "| Winter Hearth Suite: Sodium Lamp, Sunlit Snow\n"))
     (princ (format "| Theme: %s\n" theme))
     (princ (format "| Scope: Winter themes only (currently bruma family)\n"))
     (princ (format "'~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~'\n"))
@@ -130,10 +130,17 @@ Applies exclusively to the winter family (currently `bruma')."
       (rf-planck-self-check)
       (pcase variant
         ('night
-         (princ "\nCandle-flame cursor:\n")
-         (let ((r (rf-hearth-check-locus "Cursor" (plist-get pal :cursor)
-                                         rf-hearth-flame-cct rf-hearth-flame-duv)))
-           (setq passes (+ passes (car r)) fails (+ fails (cdr r)))))
+         (princ "\nSodium street-lamp cursor:\n")
+         (let* ((hex (plist-get pal :cursor))
+                (white-uv (rf-xyz-to-uv1960 (rf-hex-to-xyz "#ffffff")))
+                (na (rf-hue-angle-uv (rf-xyz-to-uv1960 (rf-line-xyz rf-hearth-sodium-lines))
+                                     white-uv))
+                (h (rf-hue-angle-uv (rf-xyz-to-uv1960 (rf-hex-to-xyz hex)) white-uv))
+                (d (rf-angle-diff na h))
+                (ok (<= (abs d) rf-hue-arc-tolerance)))
+           (if ok (setq passes (1+ passes)) (setq fails (1+ fails)))
+           (princ (format "[%s]  Cursor %s hue %.1f deg, Na D %.1f deg: |diff| %.1f <= %.1f\n"
+                          (if ok "PASS" "FAIL") hex h na (abs d) rf-hue-arc-tolerance))))
 
         ('day
          (princ "\nSnow canvas in a low winter sun:\n")
