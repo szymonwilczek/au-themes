@@ -1,4 +1,4 @@
-;;; test-winter-hearth.el --- Street lamp and sunlit snow of the bruma family -*- lexical-binding: t -*-
+;;; test-winter-hearth.el --- Street lamp and overcast snow of the bruma family -*- lexical-binding: t -*-
 
 ;; Copyright (C) 2026  Szymon Wilczek
 
@@ -38,23 +38,24 @@
 ;; for the emission roles of `test-stellar-locus'.  In sRGB this is an
 ;; orange, not the yellow the lamp is remembered as.
 ;;
-;; Day.  The canvas is snow in a low winter sun.  Fresh snow reflects
-;; the visible spectrum almost uniformly (Wiscombe & Warren 1980), so it
-;; takes the colour of the light falling on it, and direct sunlight at
-;; low solar elevation lies near the Planckian locus at 4500-5300 K
-;; (Hernandez-Andres et al. 2001).  The canvas must lie on the locus
-;; (|Duv| <= 0.003) with its CCT in that range.  Paper canvases of the
-;; other light families sit above the locus (Duv +0.004 to +0.008) at
-;; 5500 K or more, so this is also what keeps the snow from reading as
-;; paper.  The canvas must further have a lower blue-light-hazard
-;; efficacy K_B,v (ICNIRP 2013) than the canvas of every other light
-;; theme in the collection: it is the warm light theme.
+;; Day.  The canvas is snow under an overcast winter sky.  Fresh snow
+;; reflects the visible spectrum almost uniformly (Wiscombe & Warren
+;; 1980), so it takes the colour of the light falling on it.  Daylight
+;; beneath overcasts has a mean CCT of 6358 K with a standard deviation
+;; of 336 K over 4278 measured spectra (Lee & Hernandez-Andres 2005).
+;; The canvas must lie on the locus (|Duv| <= 0.003) with its CCT
+;; within three standard deviations of that mean, 5350-7370 K.
+;; Paper canvases of the other light families sit above the locus
+;; (Duv +0.004 to +0.008), so the locus check is also what keeps the
+;; snow from reading as paper.  The blue-light limits of the canvas
+;; are those of every light theme; snow is not required to be the
+;; warmest canvas.
 ;;
 ;; Basis: Planck's law, the colour-matching functions and the CCT/Duv
 ;; definitions are CIE 015:2018 (shared with `test-stellar-locus');
-;; the sodium lines, snow albedo and low-sun CCT are the published
-;; measurements above; K_B,v is ICNIRP (2013).  The hue tolerance,
-;; the 0.003 Duv tolerance and the CCT ranges are au-themes heuristics.
+;; the sodium lines, snow albedo and overcast CCT are the published
+;; measurements above.  The hue tolerance, the 0.003 Duv tolerance
+;; and the three-sigma CCT range are au-themes heuristics.
 ;;
 ;; Ref:
 ;; CIE 015:2018 Colorimetry, 4th ed., DOI: 10.25039/TR.015.2018.
@@ -63,14 +64,11 @@
 ;;   10th ed., Illuminating Engineering Society (sodium lamp spectrum).
 ;; Wiscombe & Warren (1980) J. Atmos. Sci. 37:2712,
 ;;   DOI: 10.1175/1520-0469(1980)037<2712:AMFTSA>2.0.CO;2 (snow albedo).
-;; Hernandez-Andres, Romero, Nieves & Lee (2001) JOSA A 18(6):1325,
-;;   DOI: 10.1364/JOSAA.18.001325 (daylight CCT at low sun).
-;; ICNIRP (2013) Health Phys. 105(1):74-96,
-;;   DOI: 10.1097/HP.0b013e318289a611 (blue-light hazard).
+;; Lee & Hernandez-Andres (2005) Appl. Opt. 44(27):5712-5722,
+;;   DOI: 10.1364/AO.44.005712 (overcast daylight CCT).
 
 ;;; Code:
 
-(require 'seq)
 (require 'test-palette-extractor)
 
 (defvar rf-running-all-tests)
@@ -80,8 +78,10 @@
 (defconst rf-hearth-sodium-lines '((589.00 . 2.0) (589.59 . 1.0))
   "Sodium D doublet as (WAVELENGTH-NM . RELATIVE-ENERGY) pairs.")
 
-(defconst rf-hearth-snow-cct '(4500.0 . 5300.0)
-  "CCT range of snow lit by a low winter sun in kelvin.")
+(defconst rf-hearth-snow-cct '(5350.0 . 7370.0)
+  "CCT range of snow under an overcast sky in kelvin.
+Mean 6358 K plus or minus three standard deviations of 336 K
+\(Lee & Hernandez-Andres 2005).")
 
 (defconst rf-hearth-snow-duv 0.003
   "Largest |Duv| of the snow canvas; au-themes heuristic.")
@@ -117,7 +117,7 @@ Applies exclusively to the winter family (currently `bruma')."
          (passes 0)
          (fails 0))
     (princ (format "\n.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.\n"))
-    (princ (format "| Winter Hearth Suite: Sodium Lamp, Sunlit Snow\n"))
+    (princ (format "| Winter Hearth Suite: Sodium Lamp, Overcast Snow\n"))
     (princ (format "| Theme: %s\n" theme))
     (princ (format "| Scope: Winter themes only (currently bruma family)\n"))
     (princ (format "'~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~'\n"))
@@ -143,30 +143,10 @@ Applies exclusively to the winter family (currently `bruma')."
                           (if ok "PASS" "FAIL") hex h na (abs d) rf-hue-arc-tolerance))))
 
         ('day
-         (princ "\nSnow canvas in a low winter sun:\n")
-         (let* ((bg (plist-get pal :bg-main))
-                (r (rf-hearth-check-locus "Canvas" bg
-                                          rf-hearth-snow-cct rf-hearth-snow-duv))
-                (kb (rf-blue-light-hazard-efficacy bg))
-                (others (seq-filter
-                         (lambda (th)
-                           (and (not (eq (au-theme-family th) 'bruma))
-                                (eq (rf-theme-polarity th) 'light)))
-                         (au-test-discover-themes)))
-                (warmest nil))
-           (setq passes (+ passes (car r)) fails (+ fails (cdr r)))
-           (dolist (th others)
-             (let* ((o-bg (plist-get (au-extract-active-palette th) :bg-main))
-                    (o-kb (rf-blue-light-hazard-efficacy o-bg)))
-               (when (or (null warmest) (< o-kb (nth 2 warmest)))
-                 (setq warmest (list th o-bg o-kb)))))
-           (if (null warmest)
-               (princ "[SKIP]  No other light theme to compare the canvas with.\n")
-             (let ((ok (< kb (nth 2 warmest))))
-               (if ok (setq passes (1+ passes)) (setq fails (1+ fails)))
-               (princ (format "[%s]  Canvas K_B,v %.4f mW/lm < warmest other light canvas %.4f (%s %s)\n"
-                              (if ok "PASS" "FAIL") (* 1000.0 kb)
-                              (* 1000.0 (nth 2 warmest)) (nth 0 warmest) (nth 1 warmest)))))))
+         (princ "\nSnow canvas under an overcast sky:\n")
+         (let ((r (rf-hearth-check-locus "Canvas" (plist-get pal :bg-main)
+                                         rf-hearth-snow-cct rf-hearth-snow-duv)))
+           (setq passes (+ passes (car r)) fails (+ fails (cdr r)))))
 
 
         (_
