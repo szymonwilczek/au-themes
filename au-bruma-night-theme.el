@@ -1,4 +1,4 @@
-;;; au-bruma-night-theme.el --- Dark theme of a snowy night seen from a warm cabin -*- lexical-binding:t -*-
+;;; au-bruma-night-theme.el --- Dark theme of a snowy night by moonlight -*- lexical-binding:t -*-
 
 ;; Copyright (C) 2026  Szymon Wilczek
 
@@ -23,18 +23,22 @@
 
 ;;; Commentary:
 ;;
-;; Dark theme of a snowy night seen from a warm mountain cabin.
-;; The canvas is the night sky over the snow, a very dark navy,
-;; and the text is the grey of snow at night. Outside the glass,
-;; keywords are the dark spruces, function names the frost on the pane,
-;; calls snow in shadow, strings snow under a street lamp, properties
-;; fresh snow and variables the ice on the pond. Inside, by the hearth,
-;; types are cocoa, constants firewood, builtins the red plaid blanket,
-;; preprocessor directives the fireplace stone and numbers the fire,
-;; which also lights the matching bracket. The cursor is a low-pressure
-;; sodium street lamp, held on the hue of the sodium D lines,
-;; and the selection is mulled wine.
-;; Part of the `au-themes'collection.
+;; Dark theme of a snowy night, the night pair of `au-bruma-day': the
+;; same winter objects seen by moonlight. The canvas is the night sky,
+;; a very dark navy, and the text is snow at night. Hues follow the
+;; objects of the day theme under moonlight (lunar spectrum of Cramer
+;; et al. 2013) with skylight in the shadows and incomplete adaptation,
+;; so greys lean to the navy of winter shade while the warm objects keep
+;; their colour; lightness is the day ladder turned over.
+;; Keywords are the snowman, types its carrot nose and variables warm ash
+;; from the hearth. Function definitions are ice on the window pane and
+;; calls dark spruces. Strings are snow under a street lamp, numbers the
+;; red plaid blanket, constants the night sky,builtins rowan berries,
+;; preprocessor directives cocoa with milk and properties rime.
+;; Operators and brackets are chimney smoke, comments fog and errors
+;; a bullfinch. The cursor is a low-pressure sodium street lamp, held
+;; on the hue of the sodium D lines.
+;; Part of the `au-themes' collection.
 
 ;;; Code:
 
@@ -47,45 +51,45 @@
     (bg-main "#080d16")                   ; Primary canvas background
     (bg-dim "#0c121b")                    ; Inactive windows, dim canvas
     (bg-alt "#111720")                    ; Subtle borders, alternating stripes
-    (fg-main "#959aa0")                   ; Default buffer text
-    (fg-dim "#575b60")                    ; Comments, metadata
+    (fg-main "#999aa4")                   ; Default buffer text
+    (fg-dim "#5e616b")                    ; Comments, metadata
     (fg-alt "#a88b5e")                    ; Section headings
-    (fg-prop "#85a9c1")                   ; Struct properties
-    (fg-var "#45918d")                    ; Variable definitions
+    (fg-prop "#5d7e96")                   ; Struct properties
+    (fg-var "#a89c94")                    ; Variable definitions
     (bg-active "#202731")                 ; Active modeline frame, focused bars
     (bg-inactive "#111720")               ; Inactive modeline
     (border "#1b222c")                    ; Window dividers
 
     ;; Basic Chromatic Scale
-    (red "#d1684b")                       ; Errors, critical warnings
-    (red-warmer "#af9d72")                ; String literals
+    (red "#a13348")                       ; Errors, critical warnings
+    (red-warmer "#a29273")                ; String literals
     (red-cooler "#d8706f")                ; Diff deletions, removal markers
-    (red-faint "#706b64")                 ; Structural brackets
+    (red-faint "#6c717a")                 ; Structural brackets
 
-    (green "#a6725e")                     ; Primitive types
-    (green-warmer "#ab8357")              ; Constant values and macros
-    (green-cooler "#4f9c7e")              ; Control keywords
-    (green-faint "#4a4c51")               ; Documentation strings, inline comments
+    (green "#b8753b")                     ; Primitive types
+    (green-warmer "#717ca7")              ; Constant values and macros
+    (green-cooler "#8b867f")              ; Control keywords
+    (green-faint "#5e616b")               ; Documentation strings, inline comments
 
     (yellow "#b7872a")                    ; Keyword alias
-    (yellow-warmer "#df8b48")             ; Numeric literals
-    (yellow-cooler "#656873")             ; Preprocessor directives
+    (yellow-warmer "#bd5051")             ; Numeric literals
+    (yellow-cooler "#a7816a")             ; Preprocessor directives
     (yellow-faint "#5a8690")              ; Informational tooltips, fringe markers
 
-    (blue "#5198aa")                      ; Function definitions
-    (blue-warmer "#688296")               ; Function calls
-    (blue-cooler "#847e78")               ; Binary and unary operators
-    (blue-faint "#b45955")                ; Built-in functions
+    (blue "#7992a3")                      ; Function definitions
+    (blue-warmer "#3f7e67")               ; Function calls
+    (blue-cooler "#676f7a")               ; Binary and unary operators
+    (blue-faint "#a05e4c")                ; Built-in functions
 
-    (magenta "#a6725e")                   ; Composite types: struct, union, enum
+    (magenta "#b8753b")                   ; Composite types: struct, union, enum
     (magenta-warmer "#bb7e3e")            ; Extended library types
-    (magenta-cooler "#656873")            ; Rare syntax nodes, special escapes
+    (magenta-cooler "#a7816a")            ; Rare syntax nodes, special escapes
     (magenta-faint "#4d5156")             ; Inactive conditional blocks
 
-    (cyan "#4f9c7e")                      ; Keyword fallback
-    (cyan-warmer "#656873")               ; Preprocessor alias
-    (cyan-cooler "#847e78")               ; Operator alias
-    (cyan-faint "#514e48")                ; Punctuation delimiters
+    (cyan "#8b867f")                      ; Keyword fallback
+    (cyan-warmer "#a7816a")               ; Preprocessor alias
+    (cyan-cooler "#676f7a")               ; Operator alias
+    (cyan-faint "#6c717a")                ; Punctuation delimiters
 
     ;; Panels, Diffs and Structural Highlights
     (bg-red-intense "#60292b")            ; Blocking errors, fatal assertion panel
@@ -180,7 +184,7 @@
 (modus-themes-theme
  'au-bruma-night
  'au-themes
- "Dark theme of a snowy night seen from a warm cabin, with hearth and snow syntax."
+ "Dark theme of a snowy night by moonlight, the night pair of the snowy day."
  'dark
  'au-themes-bruma-night-palette
  nil
