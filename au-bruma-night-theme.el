@@ -24,18 +24,17 @@
 ;;; Commentary:
 ;;
 ;; Dark theme of a snowy night seen from a warm mountain cabin.
-;; The canvas is the night sky over the snow, a very dark navy that
-;; reaches the frame edge, and the text is the grey of snow at night.
-;; Outside the glass, keywords are the dark spruces, function names
-;; the frost on the pane, calls snow in shadow, strings snow under
-;; a street lamp, properties fresh snow and variables the ice on the
-;; pond. Inside, by the hearth, types are cocoa, constants firewood,
-;; builtins the red plaid blanket, preprocessor directives the
-;; fireplace stone and numbers the fire, which also lights the
-;; matching bracket. The cursor is a low-pressure sodium street lamp,
-;; held on the hue of the sodium D lines, and the selection is mulled
-;; wine.
-;; Part of the `au-themes' collection.
+;; The canvas is the night sky over the snow, a very dark navy,
+;; and the text is the grey of snow at night. Outside the glass,
+;; keywords are the dark spruces, function names the frost on the pane,
+;; calls snow in shadow, strings snow under a street lamp, properties
+;; fresh snow and variables the ice on the pond. Inside, by the hearth,
+;; types are cocoa, constants firewood, builtins the red plaid blanket,
+;; preprocessor directives the fireplace stone and numbers the fire,
+;; which also lights the matching bracket. The cursor is a low-pressure
+;; sodium street lamp, held on the hue of the sodium D lines,
+;; and the selection is mulled wine.
+;; Part of the `au-themes'collection.
 
 ;;; Code:
 
@@ -136,10 +135,6 @@
   '((err red)
     (warning yellow)
     (info yellow-faint)
-
-    (bg-tab-bar bg-main)
-    (bg-tab-current bg-alt)
-    (bg-tab-other bg-main)
 
     (fg-link blue-warmer)
     (fg-link-visited blue)
