@@ -45,6 +45,9 @@ in code, Magit, Dired and Org on the blog.
 #+HTML: <td align="center"><a href="https://szymon-wilczek.me/assets/au-themes/au-yerba-day.png"><img src="https://szymon-wilczek.me/assets/au-themes/au-yerba-day.png" width="260" alt="au-yerba-day"></a><br><a href="https://szymon-wilczek.me/writings/au-themes-screenshots/#au-yerba-day"><code>au-yerba-day</code></a></td>
 #+HTML: <td align="center"><a href="https://szymon-wilczek.me/assets/au-themes/au-pluvia-day.png"><img src="https://szymon-wilczek.me/assets/au-themes/au-pluvia-day.png" width="260" alt="au-pluvia-day"></a><br><a href="https://szymon-wilczek.me/writings/au-themes-screenshots/#au-pluvia-day"><code>au-pluvia-day</code></a></td>
 #+HTML: </tr>
+#+HTML: <tr>
+#+HTML: <td align="center"><a href="https://szymon-wilczek.me/assets/au-themes/au-bruma-day.png"><img src="https://szymon-wilczek.me/assets/au-themes/au-bruma-day.png" width="260" alt="au-bruma-day"></a><br><a href="https://szymon-wilczek.me/writings/au-themes-screenshots/#au-bruma-day"><code>au-bruma-day</code></a></td>
+#+HTML: </tr>
 #+HTML: </table>
 
 ** Dark themes
@@ -66,6 +69,9 @@ in code, Magit, Dired and Org on the blog.
 #+HTML: <tr>
 #+HTML: <td align="center"><a href="https://szymon-wilczek.me/assets/au-themes/au-yerba-night.png"><img src="https://szymon-wilczek.me/assets/au-themes/au-yerba-night.png" width="260" alt="au-yerba-night"></a><br><a href="https://szymon-wilczek.me/writings/au-themes-screenshots/#au-yerba-night"><code>au-yerba-night</code></a></td>
 #+HTML: <td align="center"><a href="https://szymon-wilczek.me/assets/au-themes/au-pluvia-night.png"><img src="https://szymon-wilczek.me/assets/au-themes/au-pluvia-night.png" width="260" alt="au-pluvia-night"></a><br><a href="https://szymon-wilczek.me/writings/au-themes-screenshots/#au-pluvia-night"><code>au-pluvia-night</code></a></td>
+#+HTML: <td align="center"><a href="https://szymon-wilczek.me/assets/au-themes/au-bruma-night.png"><img src="https://szymon-wilczek.me/assets/au-themes/au-bruma-night.png" width="260" alt="au-bruma-night"></a><br><a href="https://szymon-wilczek.me/writings/au-themes-screenshots/#au-bruma-night"><code>au-bruma-night</code></a></td>
+#+HTML: </tr>
+#+HTML: <tr>
 #+HTML: <td align="center"><a href="https://szymon-wilczek.me/assets/au-themes/au-mysterium.png"><img src="https://szymon-wilczek.me/assets/au-themes/au-mysterium.png" width="260" alt="au-mysterium"></a><br><a href="https://szymon-wilczek.me/writings/au-themes-screenshots/#au-mysterium"><code>au-mysterium</code></a></td>
 #+HTML: </tr>
 #+HTML: </table>
@@ -186,6 +192,7 @@ belong together.
 | Salina       | =night=, =day=          | the coast: salt flats, sand, deep ocean, driftwood and coral |
 | Herbarium    | =night=, =day=          | pressed sage, dried lavender, oak-gall ink, chamomile        |
 | Perseida     | =night=, =day=          | an August meteor night and its dawn, star-coloured syntax    |
+| Bruma        | =night=, =day=          | a snowy winter day and the same snow by moonlight            |
 | Yerba        | =night=, =day=          | a yerba mate gourd: dried leaf, Ilex berries and steam       |
 | Pluvia       | =night=, =day=          | rain behind the window of a quiet home, by night and by day  |
 | Mysterium    | one dark theme      | Halloween: an old painted van outside a haunted mansion      |
