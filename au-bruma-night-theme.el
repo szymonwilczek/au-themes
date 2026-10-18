@@ -1,4 +1,4 @@
-;;; au-bruma-night-theme.el --- Warm dark theme of a winter night at home -*- lexical-binding:t -*-
+;;; au-bruma-night-theme.el --- Dark theme of a snowy night seen from a warm cabin -*- lexical-binding:t -*-
 
 ;; Copyright (C) 2026  Szymon Wilczek
 
@@ -23,14 +23,18 @@
 
 ;;; Commentary:
 ;;
-;; Dark theme of a winter night in a childhood home: snow outside under
-;; the street lamps, warmth inside.  The canvas is the cocoa-brown dark
-;; of a room lit by a single candle, and the text the snow in lamplight.
-;; Keywords take the green of the spruce, types the red of cranberries
-;; and beetroot soup, strings the brown of gingerbread, constants the
-;; orange of tangerines and numbers the gold of a glass bauble, which
-;; also marks the matching bracket.  A candle flame, held on the
-;; Planckian locus, marks the cursor, and the selection is mulled wine.
+;; Dark theme of a snowy night seen from a warm mountain cabin.
+;; The canvas is the night sky over the snow, a very dark navy that
+;; reaches the frame edge, and the text is the grey of snow at night.
+;; Outside the glass, keywords are the dark spruces, function names
+;; the frost on the pane, calls snow in shadow, strings snow under
+;; a street lamp, properties fresh snow and variables the ice on the
+;; pond. Inside, by the hearth, types are cocoa, constants firewood,
+;; builtins the red plaid blanket, preprocessor directives the
+;; fireplace stone and numbers the fire, which also lights the
+;; matching bracket. The cursor is a low-pressure sodium street lamp,
+;; held on the hue of the sodium D lines, and the selection is mulled
+;; wine.
 ;; Part of the `au-themes' collection.
 
 ;;; Code:
@@ -40,98 +44,102 @@
 
 (defconst au-themes-bruma-night-palette-partial
   '(;; Canvas & Chrome
-    (cursor "#fb8200")                    ; Point / cursor indicator
-    (bg-main "#1a1311")                   ; Primary canvas background
-    (bg-dim "#211a18")                    ; Inactive windows, dim canvas
-    (bg-alt "#28211e")                    ; Subtle borders, alternating stripes
-    (fg-main "#a09991")                   ; Default buffer text
-    (fg-dim "#6a6560")                    ; Comments, metadata
-    (fg-alt "#a68853")                    ; Section headings
-    (fg-prop "#be947c")                   ; Struct properties
-    (fg-var "#6c725c")                    ; Variable definitions
-    (bg-active "#3a302d")                 ; Active modeline frame, focused bars
-    (bg-inactive "#28211e")               ; Inactive modeline
-    (border "#3b3331")                    ; Window dividers
+    (cursor "#f6892d")                    ; Point / cursor indicator
+    (bg-main "#080d16")                   ; Primary canvas background
+    (bg-dim "#0c121b")                    ; Inactive windows, dim canvas
+    (bg-alt "#111720")                    ; Subtle borders, alternating stripes
+    (fg-main "#959aa0")                   ; Default buffer text
+    (fg-dim "#575b60")                    ; Comments, metadata
+    (fg-alt "#a88b5e")                    ; Section headings
+    (fg-prop "#85a9c1")                   ; Struct properties
+    (fg-var "#45918d")                    ; Variable definitions
+    (bg-active "#202731")                 ; Active modeline frame, focused bars
+    (bg-inactive "#111720")               ; Inactive modeline
+    (border "#1b222c")                    ; Window dividers
 
     ;; Basic Chromatic Scale
-    (red "#ce6c52")                       ; Errors, critical warnings
-    (red-warmer "#8f6646")                ; String literals
-    (red-cooler "#c97a80")                ; Diff deletions, removal markers
-    (red-faint "#716b67")                 ; Structural brackets
+    (red "#d1684b")                       ; Errors, critical warnings
+    (red-warmer "#af9d72")                ; String literals
+    (red-cooler "#d8706f")                ; Diff deletions, removal markers
+    (red-faint "#706b64")                 ; Structural brackets
 
-    (green "#d0626b")                     ; Primitive types
-    (green-warmer "#a44f34")              ; Constant values and macros
-    (green-cooler "#479477")              ; Control keywords
-    (green-faint "#55524c")               ; Documentation strings, inline comments
+    (green "#a6725e")                     ; Primitive types
+    (green-warmer "#ab8357")              ; Constant values and macros
+    (green-cooler "#4f9c7e")              ; Control keywords
+    (green-faint "#4a4c51")               ; Documentation strings, inline comments
 
-    (yellow "#a9883e")                    ; Keyword alias
-    (yellow-warmer "#b18645")             ; Numeric literals
-    (yellow-cooler "#786370")             ; Preprocessor directives
-    (yellow-faint "#897a61")              ; Informational tooltips, fringe markers
+    (yellow "#b7872a")                    ; Keyword alias
+    (yellow-warmer "#df8b48")             ; Numeric literals
+    (yellow-cooler "#656873")             ; Preprocessor directives
+    (yellow-faint "#5a8690")              ; Informational tooltips, fringe markers
 
-    (blue "#b07e8d")                      ; Function definitions
-    (blue-warmer "#93779a")               ; Function calls
-    (blue-cooler "#7a736e")               ; Binary and unary operators
-    (blue-faint "#89919a")                ; Built-in functions
+    (blue "#5198aa")                      ; Function definitions
+    (blue-warmer "#688296")               ; Function calls
+    (blue-cooler "#847e78")               ; Binary and unary operators
+    (blue-faint "#b45955")                ; Built-in functions
 
-    (magenta "#d0626b")                   ; Composite types: struct, union, enum
-    (magenta-warmer "#8a6e57")            ; Extended library types
-    (magenta-cooler "#786370")            ; Rare syntax nodes, special escapes
-    (magenta-faint "#56514c")             ; Inactive conditional blocks
+    (magenta "#a6725e")                   ; Composite types: struct, union, enum
+    (magenta-warmer "#bb7e3e")            ; Extended library types
+    (magenta-cooler "#656873")            ; Rare syntax nodes, special escapes
+    (magenta-faint "#4d5156")             ; Inactive conditional blocks
 
-    (cyan "#479477")                      ; Keyword fallback
-    (cyan-warmer "#786370")               ; Preprocessor alias
-    (cyan-cooler "#7a736e")               ; Operator alias
-    (cyan-faint "#5b5752")                ; Punctuation delimiters
+    (cyan "#4f9c7e")                      ; Keyword fallback
+    (cyan-warmer "#656873")               ; Preprocessor alias
+    (cyan-cooler "#847e78")               ; Operator alias
+    (cyan-faint "#514e48")                ; Punctuation delimiters
 
     ;; Panels, Diffs and Structural Highlights
     (bg-red-intense "#60292b")            ; Blocking errors, fatal assertion panel
-    (bg-green-intense "#20462f")          ; Success banner
-    (bg-yellow-intense "#4e3d16")         ; Warning banner, review request
-    (bg-blue-intense "#303d58")           ; Info banner, active selections
-    (bg-magenta-intense "#523047")        ; Special prompt background
-    (bg-cyan-intense "#174543")           ; Incsearch current match target
+    (bg-green-intense "#1c4732")          ; Success banner
+    (bg-yellow-intense "#503c17")         ; Warning banner, review request
+    (bg-blue-intense "#234155")           ; Info banner, active selections
+    (bg-magenta-intense "#53323c")        ; Special prompt background
+    (bg-cyan-intense "#164547")           ; Incsearch current match target
 
-    (bg-red-subtle "#331d1d")             ; Diff context deletion background
-    (bg-green-subtle "#18281e")           ; Diff context addition background
-    (bg-yellow-subtle "#2b2313")          ; Diff whitespace/context change
-    (bg-blue-subtle "#1d2433")            ; Mode-line subtle indicators
-    (bg-magenta-subtle "#2e1e29")         ; Matching paren context background
-    (bg-cyan-subtle "#152827")            ; Structural block highlight
+    (bg-red-subtle "#311b1b")             ; Diff context deletion background
+    (bg-green-subtle "#14261d")           ; Diff context addition background
+    (bg-yellow-subtle "#292010")          ; Diff whitespace/context change
+    (bg-blue-subtle "#14242f")            ; Mode-line subtle indicators
+    (bg-magenta-subtle "#2e1c21")         ; Matching paren context background
+    (bg-cyan-subtle "#122526")            ; Structural block highlight
 
-    (bg-added "#143320")                  ; Diff added line baseline
-    (bg-added-faint "#13271a")            ; Diff added unchanged context
-    (bg-added-refine "#124227")           ; Diff added word-level highlight
-    (fg-added "#67b78e")                  ; Diff added foreground text
+    (bg-added "#0b2e1e")                  ; Diff added line baseline
+    (bg-added-faint "#0c2217")            ; Diff added unchanged context
+    (bg-added-refine "#074029")           ; Diff added word-level highlight
+    (fg-added "#66b68d")                  ; Diff added foreground text
 
-    (bg-changed "#392c0c")                ; Diff changed line baseline
-    (bg-changed-faint "#29200d")          ; Diff changed unchanged context
-    (bg-changed-refine "#4b3702")         ; Diff changed word-level highlight
-    (fg-changed "#cfa254")                ; Diff changed foreground text
+    (bg-changed "#362607")                ; Diff changed line baseline
+    (bg-changed-faint "#261b08")          ; Diff changed unchanged context
+    (bg-changed-refine "#4b3301")         ; Diff changed word-level highlight
+    (fg-changed "#c9a05b")                ; Diff changed foreground text
 
-    (bg-removed "#441d22")                ; Diff removed line baseline
-    (bg-removed-faint "#32191b")          ; Diff removed unchanged context
-    (bg-removed-refine "#5a242a")         ; Diff removed word-level highlight
-    (fg-removed "#e39197")                ; Diff removed foreground text
+    (bg-removed "#3f191a")                ; Diff removed line baseline
+    (bg-removed-faint "#2d1515")          ; Diff removed unchanged context
+    (bg-removed-refine "#572124")         ; Diff removed word-level highlight
+    (fg-removed "#e88d8d")                ; Diff removed foreground text
 
-    (bg-mode-line-active "#2d2421")       ; Active modeline surface
-    (fg-mode-line-active "#a59f99")       ; Active modeline primary text
-    (bg-completion "#3b282a")             ; Minibuffer completion selected row
-    (bg-popup "#201916")                  ; Autocomplete tooltip surface
-    (bg-hover "#4a2f33")                  ; Mouse hover overlay
-    (bg-hover-secondary "#41361f")        ; Secondary hover overlay
-    (bg-hl-line "#241c19")                ; Current line indicator
-    (bg-paren-match "#533f0d")            ; Matching delimiter highlight
-    (bg-err "#391917")                    ; Flymake error inline box
-    (bg-warning "#2f210c")                ; Flymake warning inline box
-    (bg-info "#18281e")                   ; Flymake info inline box
-    (bg-region "#492c2f")                 ; Marked region
-    (fg-line-number-inactive "#605b58"))) ; Inactive line numbers margin
+    (bg-mode-line-active "#141b25")       ; Active modeline surface
+    (fg-mode-line-active "#9ba0a6")       ; Active modeline primary text
+    (bg-completion "#392028")             ; Minibuffer completion selected row
+    (bg-popup "#0c111a")                  ; Autocomplete tooltip surface
+    (bg-hover "#462932")                  ; Mouse hover overlay
+    (bg-hover-secondary "#422e1e")        ; Secondary hover overlay
+    (bg-hl-line "#0d131c")                ; Current line indicator
+    (bg-paren-match "#5b3108")            ; Matching delimiter highlight
+    (bg-err "#361715")                    ; Flymake error inline box
+    (bg-warning "#2d1f0a")                ; Flymake warning inline box
+    (bg-info "#0e2627")                   ; Flymake info inline box
+    (bg-region "#3f2627")                 ; Marked region
+    (fg-line-number-inactive "#565b62"))) ; Inactive line numbers margin
 
 (defconst au-themes-bruma-night-palette-mappings-partial
   '((err red)
     (warning yellow)
     (info yellow-faint)
+
+    (bg-tab-bar bg-main)
+    (bg-tab-current bg-alt)
+    (bg-tab-other bg-main)
 
     (fg-link blue-warmer)
     (fg-link-visited blue)
@@ -177,7 +185,7 @@
 (modus-themes-theme
  'au-bruma-night
  'au-themes
- "Warm dark theme of a winter night at home, with star-coloured syntax."
+ "Dark theme of a snowy night seen from a warm cabin, with hearth and snow syntax."
  'dark
  'au-themes-bruma-night-palette
  nil
