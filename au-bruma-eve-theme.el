@@ -50,7 +50,7 @@
     (fg-main "#999aa5")                   ; Default buffer text
     (fg-dim "#555862")                    ; Comments, metadata
     (fg-alt "#d16f72")                    ; Section headings
-    (fg-prop "#709093")                   ; Struct properties
+    (fg-prop "#6a8a8d")                   ; Struct properties
     (fg-var "#a3ad9f")                    ; Variable definitions
     (bg-active "#171c24")                 ; Active modeline frame, focused bars
     (bg-inactive "#0e131b")               ; Inactive modeline
@@ -68,13 +68,13 @@
     (green-faint "#555862")               ; Documentation strings, inline comments
 
     (yellow "#2d8b57")                    ; Keyword alias
-    (yellow-warmer "#caa24a")             ; Numeric literals
+    (yellow-warmer "#c09940")             ; Numeric literals
     (yellow-cooler "#90667c")             ; Preprocessor directives
     (yellow-faint "#7c755a")              ; Informational tooltips, fringe markers
 
     (blue "#5996c1")                      ; Function definitions
     (blue-warmer "#8e876b")               ; Function calls
-    (blue-cooler "#747d88")               ; Binary and unary operators
+    (blue-cooler "#6c747f")               ; Binary and unary operators
     (blue-faint "#8b8395")                ; Built-in functions
 
     (magenta "#d16f72")                   ; Composite types: struct, union, enum
