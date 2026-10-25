@@ -50,8 +50,8 @@
     (fg-main "#3d2c24")                   ; Default buffer text
     (fg-dim "#6b7178")                    ; Comments, metadata
     (fg-alt "#604304")                    ; Section headings
-    (fg-prop "#436372")                   ; Struct properties
-    (fg-var "#373b41")                    ; Variable definitions
+    (fg-prop "#1e5568")                   ; Struct properties
+    (fg-var "#313944")                    ; Variable definitions
     (bg-active "#c3c4cb")                 ; Active modeline frame, focused bars
     (bg-inactive "#d0d1d5")               ; Inactive modeline
     (border "#a5a6ad")                    ; Window dividers
@@ -64,7 +64,7 @@
 
     (green "#875529")                     ; Primitive types
     (green-warmer "#3d5279")              ; Constant values and macros
-    (green-cooler "#504d47")              ; Control keywords
+    (green-cooler "#4b4742")              ; Control keywords
     (green-faint "#6b7178")               ; Documentation strings, inline comments
 
     (yellow "#7c4d01")                    ; Keyword alias
