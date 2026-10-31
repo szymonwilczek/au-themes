@@ -54,40 +54,40 @@
     (fg-main "#999aa4")                   ; Default buffer text
     (fg-dim "#5e616b")                    ; Comments, metadata
     (fg-alt "#a88b5e")                    ; Section headings
-    (fg-prop "#5d7e96")                   ; Struct properties
-    (fg-var "#a89c94")                    ; Variable definitions
+    (fg-prop "#4b7f9c")                   ; Struct properties
+    (fg-var "#b8a89d")                    ; Variable definitions
     (bg-active "#202731")                 ; Active modeline frame, focused bars
     (bg-inactive "#111720")               ; Inactive modeline
     (border "#1b222c")                    ; Window dividers
 
     ;; Basic Chromatic Scale
     (red "#a13348")                       ; Errors, critical warnings
-    (red-warmer "#a29273")                ; String literals
+    (red-warmer "#a69777")                ; String literals
     (red-cooler "#d8706f")                ; Diff deletions, removal markers
     (red-faint "#6c717a")                 ; Structural brackets
 
     (green "#b8753b")                     ; Primitive types
-    (green-warmer "#717ca7")              ; Constant values and macros
+    (green-warmer "#727da8")              ; Constant values and macros
     (green-cooler "#8b867f")              ; Control keywords
     (green-faint "#5e616b")               ; Documentation strings, inline comments
 
     (yellow "#b7872a")                    ; Keyword alias
     (yellow-warmer "#bd5051")             ; Numeric literals
-    (yellow-cooler "#a7816a")             ; Preprocessor directives
+    (yellow-cooler "#a8816a")             ; Preprocessor directives
     (yellow-faint "#5a8690")              ; Informational tooltips, fringe markers
 
-    (blue "#7992a3")                      ; Function definitions
+    (blue "#6b93a8")                      ; Function definitions
     (blue-warmer "#3f7e67")               ; Function calls
     (blue-cooler "#676f7a")               ; Binary and unary operators
     (blue-faint "#a05e4c")                ; Built-in functions
 
     (magenta "#b8753b")                   ; Composite types: struct, union, enum
     (magenta-warmer "#bb7e3e")            ; Extended library types
-    (magenta-cooler "#a7816a")            ; Rare syntax nodes, special escapes
+    (magenta-cooler "#a8816a")            ; Rare syntax nodes, special escapes
     (magenta-faint "#4d5156")             ; Inactive conditional blocks
 
     (cyan "#8b867f")                      ; Keyword fallback
-    (cyan-warmer "#a7816a")               ; Preprocessor alias
+    (cyan-warmer "#a8816a")               ; Preprocessor alias
     (cyan-cooler "#676f7a")               ; Operator alias
     (cyan-faint "#6c717a")                ; Punctuation delimiters
 
