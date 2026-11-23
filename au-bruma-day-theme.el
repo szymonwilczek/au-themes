@@ -70,7 +70,7 @@
     (yellow "#7c4d01")                    ; Keyword alias
     (yellow-warmer "#7e241f")             ; Numeric literals
     (yellow-cooler "#664610")             ; Preprocessor directives
-    (yellow-faint "#665c43")              ; Informational tooltips, fringe markers
+    (yellow-faint "#4d482f")              ; Informational tooltips, fringe markers
 
     (blue "#10441c")                      ; Function definitions
     (blue-warmer "#336f5a")               ; Function calls
