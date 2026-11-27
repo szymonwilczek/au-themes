@@ -119,7 +119,7 @@
 
     (bg-mode-line-active "#191e27")       ; Active modeline surface
     (fg-mode-line-active "#999aa5")       ; Active modeline primary text
-    (bg-completion "#1c222b")             ; Minibuffer completion selected row
+    (bg-completion "#242a33")             ; Minibuffer completion selected row
     (bg-popup "#11161e")                  ; Autocomplete tooltip surface
     (bg-hover "#202938")                  ; Mouse hover overlay
     (bg-hover-secondary "#2d2118")        ; Secondary hover overlay
