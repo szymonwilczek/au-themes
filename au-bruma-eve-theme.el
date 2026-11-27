@@ -121,7 +121,7 @@
     (fg-mode-line-active "#999aa5")       ; Active modeline primary text
     (bg-completion "#242a33")             ; Minibuffer completion selected row
     (bg-popup "#11161e")                  ; Autocomplete tooltip surface
-    (bg-hover "#202938")                  ; Mouse hover overlay
+    (bg-hover "#1f293a")                  ; Mouse hover overlay
     (bg-hover-secondary "#2d2118")        ; Secondary hover overlay
     (bg-hl-line "#0e141e")                ; Current line indicator
     (bg-paren-match "#38300f")            ; Matching delimiter highlight
