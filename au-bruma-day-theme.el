@@ -34,7 +34,7 @@
 ;; properties rime in the shade. Operators and brackets are chimney
 ;; smoke, comments fog, errors a bullfinch, the cursor a red mitten
 ;; and the selection the blush of cold cheeks.
-;; Part of the `au-themes'collection.
+;; Part of the `au-themes' collection.
 
 ;;; Code:
 
