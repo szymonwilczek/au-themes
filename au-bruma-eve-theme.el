@@ -33,8 +33,8 @@
 ;; in shadow. Strings are hoarfrost, properties ice, builtins dusk and
 ;; preprocessor directives smoke; variables are ash from the hearth.
 ;; Operators are chimney smoke, brackets soot, comments fog and errors
-;; a bullfinch. The region is mulled wine. Part of the `au-themes'
-;; collection.
+;; a bullfinch. The region is mulled wine.
+;; Part of the `au-themes' collection.
 
 ;;; Code:
 
